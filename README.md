@@ -6,6 +6,8 @@ Projects, Context, and Agents — in one place.
 
 Lumo is an open-source, lightweight AI-native project workspace that brings project management, knowledge, and AI agents together. Shared project context helps people and AI agents coordinate tasks, execute work, and build on what a project has already learned.
 
+The longer-term vision is a Context OS for projects, where tasks, documents, conversations, and decisions provide shared context for human and agent work.
+
 **Project status** · Early development. Product architecture and the MVP are being defined.
 
 ## Core philosophy
@@ -20,13 +22,14 @@ Lumo is an open-source, lightweight AI-native project workspace that brings proj
 | Module | Planned capabilities |
 | --- | --- |
 | **Project** | Workspaces and projects, issues, tasks and subtasks, statuses, priorities, assignments, milestones, deliverables, activity, and review |
-| **Context** | Rich-text documents, Markdown and files, structured project data, context linking and retrieval, document and task relationships, search, and version tracking |
+| **Knowledge** | Rich-text documents, Markdown and files, structured project data, and version tracking |
+| **Context** | Link project knowledge, conversations, meeting notes, and past decisions to tasks so people and agents can find the information they need |
 | **Agent** | Agent registry, runtime adapters, sessions, run lifecycle and state, execution events and logs, artifacts, and human review and approval |
 | **Plugins** | MCP integrations, skills, external agent runtimes, tool registry, connectors, plugin manifests, and permissions |
 
 ## Architecture
 
-Lumo is designed as a modular monolith.
+Lumo is designed as a modular monolith. The stack below describes the planned architecture. The course demo uses the pieces needed to run the workflow.
 
 | Layer | Planned technology |
 | --- | --- |
@@ -39,16 +42,16 @@ Lumo is designed as a modular monolith.
 | Real-time updates | Server-Sent Events (SSE) |
 | Deployment | Docker Compose |
 
-## MVP workflow
+## Course MVP
 
-1. Create a project.
-2. Create and organize tasks.
-3. Add project documents and files.
-4. Assign a task to an AI agent.
-5. Provide the agent with relevant project context.
-6. Execute and monitor the agent run.
-7. Review and approve the deliverable.
-8. Store the result in the project's shared knowledge.
+The MVP is a runnable course demo. A sample project and a clean workspace make it easy to show how a task, its source material, an agent run, and the reviewed result fit together.
+
+1. Open a sample project and select a task, such as drafting a weekly project update.
+2. Attach the project brief and latest meeting notes as context for the task.
+3. Start an agent run and show its status and the sources it received.
+4. Review the draft and approve it to save the result back into the project's knowledge.
+
+The demo is ready when a reviewer can complete this flow in the UI and trace the saved deliverable back to the task, the agent run, and the source documents. Orca is a reference for the agent layer. One runtime integration is enough for the demo.
 
 ## Development principles
 
